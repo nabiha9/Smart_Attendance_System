@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AttendQR</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<section class="page" id="landing">
+<div class="strip" aria-label="Fatima Jinnah Women University attendance system"><div class="mq"><div class="mqg"><span>Fatima Jinnah Women University attendance system</span><span>Scan the code, mark attendance in seconds</span><span>Live class lists and reports for every department</span></div><div class="mqg" aria-hidden="true"><span>Fatima Jinnah Women University attendance system</span><span>Scan the code, mark attendance in seconds</span><span>Live class lists and reports for every department</span></div></div></div>
+<header class="hd"><b class="logo"><i class="mark"></i>AttendQR</b>
+<nav aria-label="Main"><a href="#landing" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});return false">How it works</a><a href="#landing" onclick="document.getElementById('roles').scrollIntoView({behavior:'smooth'});return false">Who it is for</a><a class="btn sm" href="#login">Log in</a></nav></header>
+<div class="heroBg"><i class="blob b1"></i><i class="blob b2"></i><div class="wrap hero2"><span class="pill rv">Fatima Jinnah Women University</span>
+<h1 class="rv">Attendance for every lecture, <span class="hl">made simple</span></h1>
+<p class="sub lead rv">Teachers show a QR code. Students scan it with the AttendQR app. The class list fills in live and flows into reports for departments and administrators.</p>
+<div class="row rv" style="margin-top:1.4rem"><a class="btn big" href="#login">Log in to start</a><a class="btn ghost big" href="#landing" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});return false">See how it works</a></div>
+<div class="badges rv"><div class="bd g"><b>30 sec</b>rotating QR code</div><div class="bd b"><b>3 roles</b>teacher, student, admin</div><div class="bd l"><b>Live</b>class lists and reports</div></div></div></div>
+<div class="wrap" id="how"><h2 class="sec rv">How it works</h2><div class="grid">
+<div class="card step rv"><i class="num n1">1</i><h2>Start the session</h2><p class="sub">The teacher picks a course and shows the QR code on the projector.</p></div>
+<div class="card step rv"><i class="num n2">2</i><h2>Students scan</h2><p class="sub">Each student scans with the app. The code changes every 30 seconds.</p></div>
+<div class="card step rv"><i class="num n3">3</i><h2>Review and report</h2><p class="sub">Check the live list, fix mistakes, and export reports.</p></div></div></div>
+<div class="wrap" id="roles"><h2 class="sec rv">Who it is for</h2><div class="grid">
+<div class="card role r1 rv"><span class="tag lav">Teachers</span><p>Start a session in one tap, mark students manually, and approve leave.</p></div>
+<div class="card role r2 rv"><span class="tag info">Students</span><p>Scan to check in, track your percentage, and request leave in the app.</p></div>
+<div class="card role r3 rv"><span class="tag late">Administrators</span><p>Manage users, set the minimum attendance policy, and review the audit log.</p></div></div></div>
+<div class="wrap"><div class="cta rv"><div><h2>Ready to take attendance?</h2><p>Log in and start your first session in under a minute.</p></div><a class="btn big light" href="#login">Log in</a></div></div>
+<footer class="foot"><div class="wrap fgrid"><div><b class="logo"><i class="mark"></i>AttendQR</b><p class="sub">Fatima Jinnah Women University attendance system for lectures, labs and seminars.</p></div>
+<div><b>Quick links</b><p><a href="#login">Log in</a></p><p><a href="#forgot">Reset password</a></p></div>
+<div><b>Support</b><p class="sub">help@university.edu</p><p class="sub">Mon to Fri, 9 AM to 5 PM</p></div></div>
+<p class="copy">&copy; 2026 Fatima Jinnah Women University. Built for an HCI course project.</p></footer>
+</section>
+
+<section class="page" id="login"><div class="center card">
+<h1>Log in</h1><p class="sub">Choose your role to continue.</p>
+<label for="em">Email</label><input id="em" type="email" placeholder="name@university.edu">
+<label for="pw">Password</label><input id="pw" type="password">
+<label for="role">Role</label><select id="role"><option value="teacher">Teacher</option><option value="admin">Admin</option></select>
+<p class="err" id="lerr" aria-live="polite"></p><p class="sub" style="font-size:.9rem">Demo: ayesha.khan@fjwu.edu.pk or admin@fjwu.edu.pk, password: password123</p>
+<div class="row"><button class="btn" id="go">Log in</button><a href="#forgot">Forgot password?</a></div></div></section>
+
+<section class="page" id="forgot"><div class="center card"><h1>Reset password</h1><p class="sub">We will email you a reset link.</p>
+<label for="fe">Email</label><input id="fe" type="email"><p class="err" id="ferr" aria-live="polite"></p>
+<div class="row"><button class="btn" id="send">Send link</button><a href="#login">Back to log in</a></div></div></section>
+
+<div class="shell" id="shell"><aside><div class="brand">AttendQR</div><nav id="nav"></nav></aside><main>
+
+<section class="page" id="t-dash"><div class="top"><div><h1 id="greet"></h1><p class="sub" id="dsub"></p></div><a class="btn" href="#session">Start session</a></div>
+<div class="stats"><div class="stat s1"><b id="d1">-</b>Average attendance</div><div class="stat s2"><b id="d2">-</b>Your courses</div><div class="stat s3"><b id="d3">-</b>Leave requests pending</div><div class="stat s4"><b id="d4">-</b>Below minimum</div></div>
+<div class="card"><h2>Your courses</h2><table id="dtab"></table></div>
+<div class="row"><a class="btn warn" href="#leave">Review leave requests</a><a class="btn info" href="#reports">Open reports</a></div></section>
+
+<section class="page" id="courses"><div class="top"><h1>My courses</h1></div>
+<label for="cs">Search courses</label><input id="cs" placeholder="Type a course name or code">
+<div class="grid" id="clist" style="margin-top:1rem"></div></section>
+
+<section class="page" id="course"><div class="top"><div><h1 id="ch"></h1><p class="sub" id="csub"></p></div><button class="btn" data-st="0">Start session</button></div>
+<div class="card"><h2>Enrolled students</h2><table id="ctab"></table></div>
+<div class="card"><h2>Past sessions</h2><table id="stab"></table></div></section>
+
+<section class="page" id="session"><div class="top"><h1>Start session</h1></div>
+<div class="grid"><div class="card"><label for="sc">Course</label><select id="sc"></select>
+<label for="win">Check-in window</label><select id="win"><option>10 minutes</option><option selected>15 minutes</option><option>30 minutes</option></select>
+<div class="row" style="margin-top:1rem"><button class="btn" id="sstart">Show QR code</button></div></div>
+<div class="card" id="qrbox" style="text-align:center"><img id="qr" width="210" height="210" alt="QR code for this session"><p>Manual code: <b id="mc">-</b></p><p>Code refreshes in <b id="cd">30</b>s</p><div class="row" style="justify-content:center"><a class="btn info" href="#live">Open live list</a><button class="btn danger" id="send2">End session</button></div></div></div></section>
+
+<section class="page" id="live"><div class="top"><div><h1>Live attendance</h1><p class="sub"><span id="ln"></span>, <b id="lc">0</b> of <span id="lt">0</span> checked in</p></div><button class="btn danger" id="lend">End and save</button></div>
+<div class="card"><table id="ltab"></table></div></section>
+
+<section class="page" id="records"><div class="top"><h1>Attendance records</h1></div>
+<label for="rf">Show</label><select id="rf"><option value="">All students</option><option>Present</option><option>Late</option><option>Absent</option></select>
+<div class="card" style="margin-top:1rem"><h2 id="rh"></h2><table id="rtab"></table></div></section>
+
+<section class="page" id="reports"><div class="top"><h1>Reports</h1><div class="row"><button class="btn" id="csv">Export CSV</button><button class="btn info" id="pdf">Export PDF</button></div></div>
+<div class="grid"><div class="card"><h2>Attendance by session date</h2><div id="wk"></div></div><div class="card"><h2>Below minimum attendance</h2><table id="btab"></table></div></div></section>
+
+<section class="page" id="leave"><div class="top"><h1>Leave requests</h1></div><div class="card"><table id="vtab"></table></div></section>
+
+<section class="page" id="a-dash"><div class="top"><h1>Admin overview</h1></div>
+<div class="stats"><div class="stat s1"><b id="a1">-</b>Students</div><div class="stat s2"><b id="a2">-</b>Teachers</div><div class="stat s3"><b id="a3">-</b>Institution average</div><div class="stat s4"><b id="a4">-</b>Below minimum</div></div>
+<div class="card"><h2>Recent activity</h2><table id="atab2"></table></div></section>
+
+<section class="page" id="users"><div class="top"><h1>Manage users</h1></div>
+<div class="card"><h2>Add user</h2><div class="grid">
+<div><label for="un">Full name</label><input id="un"></div>
+<div><label for="ue">Email (optional)</label><input id="ue" type="email" placeholder="Leave blank to create one"></div>
+<div><label for="ur">Role</label><select id="ur"><option>Student</option><option>Teacher</option></select></div>
+<div><label for="up">Password</label><input id="up" type="text" autocomplete="off" placeholder="At least 6 characters"></div></div>
+<label id="uch">Enroll in courses</label><div id="ucourses"></div>
+<p class="err" id="uerr" aria-live="polite"></p><button class="btn" id="uadd">Add user</button></div>
+<div class="card"><table id="utab"></table></div></section>
+
+<section class="page" id="policies"><div class="top"><h1>Policies and audit</h1></div>
+<div class="grid"><div class="card"><h2>Attendance policy</h2><label for="minp">Minimum attendance (%)</label><input id="minp" type="number" value="75" min="0" max="100"><label for="latep">Late after (minutes)</label><input id="latep" type="number" value="10" min="0"><p class="err" id="perr" aria-live="polite"></p><button class="btn" id="psave">Save policy</button></div>
+<div class="card"><h2>Audit log</h2><table id="atab"></table></div></div></section>
+
+<section class="page" id="settings"><div class="top"><h1>Profile and settings</h1></div>
+<div class="card" style="max-width:480px"><label for="lang">Language</label><select id="lang"><option>English</option><option>Urdu</option></select>
+<label for="ts">Text size</label><select id="ts"><option value="">Normal</option><option value="big">Large</option></select>
+<label for="hc">Contrast</label><select id="hc"><option value="">Standard</option><option value="hc">High</option></select>
+<div class="row" style="margin-top:1rem"><button class="btn" id="ssave">Save settings</button><button class="btn ghost" id="out">Log out</button></div></div></section>
+
+</main></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script></body></html>

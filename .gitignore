@@ -1,0 +1,4 @@
+node_modules/
+attend.db
+attend.db-*
+.expo/

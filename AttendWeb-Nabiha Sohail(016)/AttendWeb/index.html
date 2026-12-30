@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AttendQR</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<section class="page" id="landing">
+<div class="strip">Fatima Jinnah Women University attendance system</div>
+<header class="hd"><b class="logo">AttendQR</b>
+<nav aria-label="Main"><a href="#landing" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});return false">How it works</a><a href="#landing" onclick="document.getElementById('roles').scrollIntoView({behavior:'smooth'});return false">Who it is for</a><a class="btn sm" href="#login">Log in</a></nav></header>
+<div class="wrap hero2"><div><h1>Attendance for every lecture, made simple</h1>
+<p class="sub lead">Teachers show a QR code. Students scan it with the AttendQR app. The class list fills in live and flows into reports for departments and administrators.</p>
+<div class="row" style="margin-top:1.3rem"><a class="btn" href="#login">Log in to start</a><a class="btn ghost" href="#landing" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});return false">See how it works</a></div></div>
+</div>
+<div class="wrap" id="how"><h2 class="sec">How it works</h2><div class="grid">
+<div class="card"><span class="tag ok">Step 1</span><h2 style="margin-top:.5rem">Start the session</h2><p class="sub">The teacher picks a course and shows the QR code on the projector.</p></div>
+<div class="card"><span class="tag info">Step 2</span><h2 style="margin-top:.5rem">Students scan</h2><p class="sub">Each student scans with the app. The code changes every 30 seconds.</p></div>
+<div class="card"><span class="tag lav">Step 3</span><h2 style="margin-top:.5rem">Review and report</h2><p class="sub">Check the live list, fix mistakes, and export reports.</p></div></div></div>
+<div class="wrap" id="roles"><h2 class="sec">Who it is for</h2><div class="grid">
+<div class="card"><span class="tag lav">Teachers</span><p>Start a session in one tap, mark students manually, and approve leave.</p></div>
+<div class="card"><span class="tag info">Students</span><p>Scan to check in, track your percentage, and request leave in the app.</p></div>
+<div class="card"><span class="tag late">Administrators</span><p>Manage users, set the minimum attendance policy, and review the audit log.</p></div></div></div>
+<footer class="foot"><div class="wrap fgrid"><div><b class="logo">AttendQR</b><p class="sub">Fatima Jinnah Women University attendance system for lectures, labs and seminars.</p></div>
+<div><b>Quick links</b><p><a href="#login">Log in</a></p><p><a href="#forgot">Reset password</a></p></div>
+<div><b>Support</b><p class="sub">help@university.edu</p><p class="sub">Mon to Fri, 9 AM to 5 PM</p></div></div>
+<p class="copy">&copy; 2026 Fatima Jinnah Women University. Built for an HCI course project.</p></footer>
+</section>
+
+<section class="page" id="login"><div class="center card">
+<h1>Log in</h1><p class="sub">Choose your role to continue.</p>
+<label for="em">Email</label><input id="em" type="email" placeholder="name@university.edu">
+<label for="pw">Password</label><input id="pw" type="password">
+<label for="role">Role</label><select id="role"><option value="teacher">Teacher</option><option value="admin">Admin</option></select>
+<p class="err" id="lerr" aria-live="polite"></p>
+<div class="row"><button class="btn" id="go">Log in</button><a href="#forgot">Forgot password?</a></div></div></section>
+
+<section class="page" id="forgot"><div class="center card"><h1>Reset password</h1><p class="sub">We will email you a reset link.</p>
+<label for="fe">Email</label><input id="fe" type="email"><p class="err" id="ferr" aria-live="polite"></p>
+<div class="row"><button class="btn" id="send">Send link</button><a href="#login">Back to log in</a></div></div></section>
+
+<div class="shell" id="shell"><aside><div class="brand">AttendQR</div><nav id="nav"></nav></aside><main>
+
+<section class="page" id="t-dash"><div class="top"><div><h1>Good morning, Dr. Khan</h1><p class="sub">Thursday, 3 classes today</p></div><a class="btn" href="#session">Start session</a></div>
+<div class="stats"><div class="stat s1"><b>87%</b>Average attendance</div><div class="stat s2"><b>3</b>Classes today</div><div class="stat s3"><b>2</b>Leave requests pending</div><div class="stat s4"><b>5</b>Students below 75%</div></div>
+<div class="card"><h2>Today's classes</h2><table><tr><td>CS-301 Human-Computer Interaction</td><td>9:00 AM</td><td><span class="tag ok">Ready</span></td><td><a class="btn sm" href="#session">Start</a></td></tr><tr><td>CS-210 Databases</td><td>11:30 AM</td><td><span class="tag info">Upcoming</span></td><td><a class="btn sm info" href="#course">View</a></td></tr><tr><td>CS-105 Programming</td><td>2:00 PM</td><td><span class="tag info">Upcoming</span></td><td><a class="btn sm info" href="#course">View</a></td></tr></table></div>
+<div class="row"><a class="btn warn" href="#leave">Review leave requests</a><a class="btn info" href="#reports">Open reports</a></div></section>
+
+<section class="page" id="courses"><div class="top"><h1>My courses</h1></div>
+<label for="cs">Search courses</label><input id="cs" placeholder="Type a course name or code">
+<div class="grid" id="clist" style="margin-top:1rem"></div></section>
+
+<section class="page" id="course"><div class="top"><div><h1>CS-301 Human-Computer Interaction</h1><p class="sub">Section A, Mon and Thu, 9:00 AM</p></div><a class="btn" href="#session">Start session</a></div>
+<div class="card"><h2>Enrolled students</h2><table id="ctab"></table></div>
+<div class="card"><h2>Past sessions</h2><table><tr><td>Thu, 17 Dec</td><td><span class="tag ok">28 present</span> <span class="tag abs">4 absent</span></td><td><a class="btn sm info" href="#records">Open</a></td></tr><tr><td>Mon, 14 Dec</td><td><span class="tag ok">30 present</span> <span class="tag abs">2 absent</span></td><td><a class="btn sm info" href="#records">Open</a></td></tr></table></div></section>
+
+<section class="page" id="session"><div class="top"><h1>Start session</h1></div>
+<div class="grid"><div class="card"><label for="sc">Course</label><select id="sc"><option>CS-301 Human-Computer Interaction</option><option>CS-210 Databases</option><option>CS-105 Programming</option></select>
+<label for="win">Check-in window</label><select id="win"><option>10 minutes</option><option selected>15 minutes</option><option>30 minutes</option></select>
+<div class="row" style="margin-top:1rem"><button class="btn" id="sstart">Show QR code</button></div></div>
+<div class="card" id="qrbox" style="text-align:center"><canvas id="qr" width="210" height="210"></canvas><p>Code refreshes in <b id="cd">30</b>s</p><div class="row" style="justify-content:center"><a class="btn info" href="#live">Open live list</a><button class="btn danger" id="send2">End session</button></div></div></div></section>
+
+<section class="page" id="live"><div class="top"><div><h1>Live attendance</h1><p class="sub">CS-301, <b id="lc">0</b> of 6 checked in</p></div><button class="btn danger" id="lend">End and save</button></div>
+<div class="card"><table id="ltab"></table></div></section>
+
+<section class="page" id="records"><div class="top"><h1>Attendance records</h1></div>
+<label for="rf">Show</label><select id="rf"><option value="">All students</option><option>Present</option><option>Late</option><option>Absent</option></select>
+<div class="card" style="margin-top:1rem"><h2>CS-301, Thu 17 Dec</h2><table id="rtab"></table></div></section>
+
+<section class="page" id="reports"><div class="top"><h1>Reports</h1><div class="row"><button class="btn" id="csv">Export CSV</button><button class="btn info" id="pdf">Export PDF</button></div></div>
+<div class="grid"><div class="card"><h2>Attendance by week</h2><p>Week 1, 94%</p><div class="bar"><i style="width:94%"></i></div><p>Week 2, 89%</p><div class="bar"><i style="width:89%"></i></div><p>Week 3, 82%</p><div class="bar"><i style="width:82%"></i></div><p>Week 4, 87%</p><div class="bar"><i style="width:87%"></i></div></div>
+<div class="card"><h2>Below 75%</h2><table><tr><td>Bilal Ahmed</td><td><span class="tag abs">62%</span></td></tr><tr><td>Hira Malik</td><td><span class="tag abs">68%</span></td></tr><tr><td>Usman Raza</td><td><span class="tag late">72%</span></td></tr></table></div></div></section>
+
+<section class="page" id="leave"><div class="top"><h1>Leave requests</h1></div><div class="card"><table id="vtab"></table></div></section>
+
+<section class="page" id="a-dash"><div class="top"><h1>Admin overview</h1></div>
+<div class="stats"><div class="stat s1"><b>1,240</b>Students</div><div class="stat s2"><b>48</b>Teachers</div><div class="stat s3"><b>86%</b>Institution average</div><div class="stat s4"><b>112</b>Students below 75%</div></div>
+<div class="card"><h2>Recent activity</h2><table><tr><td>Dr. Khan edited CS-301 record</td><td><span class="tag lav">Manual edit</span></td></tr><tr><td>New teacher added</td><td><span class="tag ok">User</span></td></tr><tr><td>Policy changed to 75%</td><td><span class="tag info">Policy</span></td></tr></table></div></section>
+
+<section class="page" id="users"><div class="top"><h1>Manage users</h1></div>
+<div class="card"><h2>Add user</h2><div class="row"><div style="flex:2;min-width:180px"><label for="un">Full name</label><input id="un"></div><div style="flex:1;min-width:140px"><label for="ur">Role</label><select id="ur"><option>Student</option><option>Teacher</option></select></div><button class="btn" id="uadd" style="margin-top:1.8rem">Add user</button></div><p class="err" id="uerr" aria-live="polite"></p></div>
+<div class="card"><table id="utab"></table></div></section>
+
+<section class="page" id="policies"><div class="top"><h1>Policies and audit</h1></div>
+<div class="grid"><div class="card"><h2>Attendance policy</h2><label for="minp">Minimum attendance (%)</label><input id="minp" type="number" value="75" min="0" max="100"><label for="latep">Late after (minutes)</label><input id="latep" type="number" value="10" min="0"><p class="err" id="perr" aria-live="polite"></p><button class="btn" id="psave">Save policy</button></div>
+<div class="card"><h2>Audit log</h2><table id="atab"></table></div></div></section>
+
+<section class="page" id="settings"><div class="top"><h1>Profile and settings</h1></div>
+<div class="card" style="max-width:480px"><label for="lang">Language</label><select id="lang"><option>English</option><option>Urdu</option></select>
+<label for="ts">Text size</label><select id="ts"><option value="">Normal</option><option value="big">Large</option></select>
+<label for="hc">Contrast</label><select id="hc"><option value="">Standard</option><option value="hc">High</option></select>
+<div class="row" style="margin-top:1rem"><button class="btn" id="ssave">Save settings</button><button class="btn ghost" id="out">Log out</button></div></div></section>
+
+</main></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script></body></html>
