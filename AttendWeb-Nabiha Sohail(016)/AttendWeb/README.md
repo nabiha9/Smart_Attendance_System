@@ -1,4 +1,4 @@
-# FJWU AttendQR - Website and Server
+# AttendQR - Website and Server
 1. Install Node.js 18+.
 2. `npm install`
 3. `npm start`  then open http://localhost:3000
